@@ -136,7 +136,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
   align-items: center; padding: 8px 8px 9px; overflow: hidden;
   border: 2px solid var(--feature-accent, #17181b); border-radius: 15px;
   background: #fff; color: #17181b;
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform .38s cubic-bezier(.2,.8,.2,1), box-shadow .38s ease;
 }
 .featured-card:hover { z-index: 1; transform: translateY(-4px) rotate(-1deg); box-shadow: 0 7px 14px rgba(0,0,0,.2); }
 .featured-item:nth-child(4n+1) { --feature-accent: #ed1c35; }
@@ -160,8 +160,11 @@ h1, h2, h3, h4, p { margin-top: 0; }
   position: relative; width: 100%; height: 94px; display: grid; place-items: center;
   margin: 4px 0 2px; overflow: hidden; border-radius: 12px;
   background: radial-gradient(circle, #fff 0 45%, #e8e8e5 46% 100%);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
 }
-.featured-art img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 4px rgba(83, 67, 81, .16)); }
+.featured-image-button:hover .featured-art { transform: translateY(-2px) scale(1.025); }
+.featured-art img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 4px rgba(83, 67, 81, .16)); transition: filter .35s ease; }
+.featured-image-button:hover .featured-art img { filter: drop-shadow(0 7px 6px rgba(83, 67, 81, .3)); }
 .featured-art::before, .featured-art::after { position: absolute; z-index: 2; color: #ed1c35; opacity: 0; pointer-events: none; }
 .featured-art::before { content: "✦"; top: 8px; left: 16px; font-size: 15px; }
 .featured-art::after { content: "✧"; right: 12px; bottom: 8px; color: #d7a900; font-size: 17px; }
@@ -171,25 +174,25 @@ h1, h2, h3, h4, p { margin-top: 0; }
 }
 .featured-ball::before { content: ""; position: absolute; top: 46%; left: -1px; right: -1px; border-top: 2px solid #111; }
 .featured-ball::after { content: ""; position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; border: 2px solid #111; border-radius: 50%; background: white; transform: translate(-50%, -50%); }
-.featured-card.is-loaded .featured-ball { animation: featuredBallOpen .76s cubic-bezier(.2,.72,.28,1) var(--reveal-delay, 0ms) forwards; }
-.featured-card.is-loaded .featured-art img { animation: featuredPokemonPop .68s cubic-bezier(.2,.82,.22,1.18) calc(var(--reveal-delay, 0ms) + 360ms) both; }
-.featured-card.is-loaded .featured-art::before { animation: featuredSparkle .65s ease-out calc(var(--reveal-delay, 0ms) + 520ms) both; }
-.featured-card.is-loaded .featured-art::after { animation: featuredSparkle .7s ease-out calc(var(--reveal-delay, 0ms) + 650ms) both; }
+.featured-card.is-loaded .featured-ball { animation: featuredBallOpen 6s cubic-bezier(.2,.8,.2,1) var(--reveal-delay, 0ms) infinite; }
+.featured-card.is-loaded .featured-art img { animation: featuredPokemonPop 6s cubic-bezier(.2,.8,.2,1) calc(var(--reveal-delay, 0ms) + 360ms) infinite; }
+.featured-card.is-loaded .featured-art::before { animation: featuredSparkle 6s ease-out calc(var(--reveal-delay, 0ms) + 520ms) infinite; }
+.featured-card.is-loaded .featured-art::after { animation: featuredSparkle 6s ease-out calc(var(--reveal-delay, 0ms) + 650ms) infinite; }
 @keyframes featuredBallOpen {
-  0% { opacity: 1; transform: rotate(-25deg) scale(1); }
-  58% { opacity: 1; transform: rotate(335deg) scale(1.08); }
-  100% { opacity: 0; transform: rotate(695deg) scale(.12); }
+  0%, 4% { opacity: 1; transform: rotate(-25deg) scale(1); }
+  8% { opacity: 1; transform: rotate(335deg) scale(1.08); }
+  15%, 100% { opacity: 0; transform: rotate(695deg) scale(.12); }
 }
 @keyframes featuredPokemonPop {
-  0% { opacity: 0; transform: translateY(9px) scale(.18) rotate(-35deg); }
-  68% { opacity: 1; transform: translateY(-4px) scale(1.18) rotate(7deg); }
-  86% { transform: translateY(1px) scale(.94) rotate(-2deg); }
-  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+  0%, 5% { opacity: 0; transform: translateY(9px) scale(.18) rotate(-35deg); }
+  11% { opacity: 1; transform: translateY(-4px) scale(1.18) rotate(7deg); }
+  14% { transform: translateY(1px) scale(.94) rotate(-2deg); }
+  17%, 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
 }
 @keyframes featuredSparkle {
-  0% { opacity: 0; transform: scale(.2) rotate(-35deg); }
-  45% { opacity: 1; transform: scale(1.25) rotate(12deg); }
-  100% { opacity: 0; transform: scale(.45) rotate(50deg); }
+  0%, 2% { opacity: 0; transform: scale(.2) rotate(-35deg); }
+  5% { opacity: 1; transform: scale(1.25) rotate(12deg); }
+  10%, 100% { opacity: 0; transform: scale(.45) rotate(50deg); }
 }
 .featured-name { max-width: 100%; overflow: hidden; color: #17181b; font-size: 11px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
 .featured-number { color: #67686c; font: 7px var(--mono); letter-spacing: .06em; }
@@ -649,4 +652,8 @@ h1, h2, h3, h4, p { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .featured-card.is-loaded .featured-ball { animation: none; opacity: 0; }
+  .featured-card.is-loaded .featured-art img { animation: none; }
+  .featured-card.is-loaded .featured-art::before,
+  .featured-card.is-loaded .featured-art::after { animation: none; }
 }
