@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e5">
+  <meta name="description" content="ポケモン図鑑と世界9地方のゲーム内出現記録を、アニメーション地図でたどる調査ページ。">
+  <title>ポケモン調査室 | 世界の地方と出現分布</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="ポケモン調査室 ホーム">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>FIELD NOTES <strong>ポケモン調査室</strong></span>
+      </a>
+      <nav class="tabs" aria-label="メインメニュー">
+        <button class="tab-button is-active" type="button" data-tab="dex">ポケモン図鑑</button>
+        <button class="tab-button" type="button" data-tab="quest">星しずくゲーム</button>
+      </nav>
+      <span class="topbar-note"><span class="status-dot"></span> WORLD FIELD LAB</span>
+    </header>
+
+    <main>
+      <section class="view is-active" id="dex-view" aria-labelledby="page-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span>世界の地方 · ポケモン図鑑</span></p>
+            <h1 id="page-title"><em>ポケモン図鑑</em></h1>
+            <p class="hero-lede">世代をこえて親しまれているポケモンから、気になる一匹を選んで図鑑を開こう。</p>
+          </div>
+          <div class="hero-stamp" aria-hidden="true">
+            <span class="stamp-orbit"></span>
+            <span class="stamp-pokeball"><i></i></span>
+            <span class="stamp-label">FIELD<br>RESEARCH</span>
+          </div>
+          <span class="hero-serial" aria-hidden="true">POKÉMON WORLD — 09 REGIONS</span>
+        </div>
+
+        <section class="featured-section" aria-labelledby="featured-heading">
+          <div class="featured-header">
+            <div>
+              <span class="section-kicker">GENERATION COLLECTION</span>
+              <h2 id="featured-heading">歴代の人気ポケモン</h2>
+              <p>イラストをタップすると、そのポケモンの図鑑が開きます。</p>
+            </div>
+            <div class="featured-controls">
+              <button type="button" id="featured-prev" aria-label="前のポケモンを見る">‹</button>
+              <button type="button" id="featured-next" aria-label="次のポケモンを見る">›</button>
+            </div>
+          </div>
+          <ul id="featured-pokemon" class="featured-rail" aria-label="世代をこえて親しまれているポケモン"></ul>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel dex-panel" id="dex-panel" aria-labelledby="dex-heading">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">POKÉDEX / PROFILE</span>
+                <h2 id="dex-heading">ポケモン図鑑</h2>
+              </div>
+              <span class="file-tag">FIELD FILE <b id="file-number">025</b></span>
+            </div>
+            <div class="pokemon-profile">
+              <div class="artwork-stage">
+                <span class="artwork-orbit orbit-one"></span>
+                <span class="artwork-orbit orbit-two"></span>
+                <span class="artwork-sun"></span>
+                <img id="pokemon-artwork" alt="" hidden>
+                <div id="artwork-placeholder" class="artwork-placeholder" aria-hidden="true">
+                  <span class="placeholder-ball"><i></i></span>
+                  <small>SPECIMEN<br>IMAGE</small>
+                </div>
+                <span class="artwork-caption">SPECIMEN / <span id="artwork-id">025</span></span>
+              </div>
+              <div class="profile-info">
+                <p class="dex-number" id="dex-number">NO. 025 <span>· KANTO</span></p>
+                <h3 id="pokemon-name">ピカチュウ</h3>
+                <p id="pokemon-en-name" class="english-name">PIKACHU</p>
+                <div id="type-badges" class="type-badges" aria-label="タイプ"></div>
+                <p id="pokemon-description" class="pokemon-description">データを読み込んでいます。</p>
+                <div class="affinity">
+                  <div><span class="affinity-icon">↗</span><p><b>得意な相手</b><span id="type-strong">—</span></p></div>
+                  <div><span class="affinity-icon affinity-down">↘</span><p><b>気をつけたい相手</b><span id="type-weak">—</span></p></div>
+                </div>
+              </div>
+            </div>
+            <div class="roots-section">
+              <div class="subsection-title">
+                <span class="section-kicker">ROOTS / 3つの視点</span>
+                <span class="hand-note">名前の由来も、暮らす場所も。</span>
+              </div>
+              <div class="roots-grid">
+                <article class="root-card root-animal">
+                  <span class="root-icon" aria-hidden="true">🐾</span>
+                  <span class="root-label">01 / 生きもの</span>
+                  <h4>動物・植物のルーツ</h4>
+                  <p id="root-animal">読み込み中…</p>
+                </article>
+                <article class="root-card root-culture">
+                  <span class="root-icon" aria-hidden="true">📜</span>
+                  <span class="root-label">02 / 文化</span>
+                  <h4>人・文化・伝承</h4>
+                  <p id="root-culture">読み込み中…</p>
+                </article>
+                <article class="root-card root-place">
+                  <span class="root-icon" aria-hidden="true">🌱</span>
+                  <span class="root-label">03 / 地理</span>
+                  <h4>地理・環境のルーツ</h4>
+                  <p id="root-place">読み込み中…</p>
+                </article>
+              </div>
+              <p class="editorial-note">※ルーツの説明は、形や設定から連想した調査メモです。公式設定の断定ではありません。</p>
+            </div>
+          </section>
+
+          <section class="panel journey-panel" aria-labelledby="world-map-heading">
+            <div class="panel-heading journey-heading">
+              <div>
+                <span class="section-kicker">POKÉMON WORLD / DISTRIBUTION</span>
+                <h2 id="world-map-heading">ポケモンの世界と出現地方</h2>
+              </div>
+              <span class="map-chip"><i></i> 9つの地方</span>
+            </div>
+            <p class="map-intro">世界をめぐる9つの地方を一枚にまとめました。選んだポケモンのゲーム内出現記録がある地方が光ります。</p>
+            <div class="world-map-stage" id="world-map-stage">
+              <svg class="world-map" viewBox="0 0 1000 460" role="img" aria-labelledby="world-map-title world-map-desc">
+                <title id="world-map-title">ポケモン世界の9地方と出現記録</title>
+                <desc id="world-map-desc">カントーからパルデアまでの9地方をイメージ配置した地図です。光る地方は選んだポケモンのゲーム内出現記録があります。</desc>
+                <ellipse class="world-ocean" cx="500" cy="230" rx="475" ry="215"/>
+                <path class="world-grid" d="M45 230 H955 M500 20 C390 135 390 325 500 440 M500 20 C610 135 610 325 500 440 M95 125 C330 205 670 205 905 125 M95 335 C330 255 670 255 905 335"/>
+                <path class="world-land land-americas" d="M102 106 C132 76 185 80 218 102 C245 118 278 119 289 146 C300 172 280 187 259 197 C240 207 249 228 269 241 C285 253 279 274 257 286 C241 298 244 323 224 337 C200 350 178 330 173 307 C168 284 145 273 147 250 C148 228 126 216 135 194 C145 173 119 156 111 139 C105 127 95 118 102 106Z"/>
+                <path class="world-land land-europe" d="M355 105 C379 84 411 88 429 103 C445 115 464 111 474 128 C483 144 469 159 451 162 C432 165 425 178 412 187 C399 193 391 184 380 175 C366 163 344 160 341 142 C337 127 343 114 355 105Z"/>
+                <path class="world-land land-africa" d="M407 189 C432 177 463 183 475 205 C488 229 478 254 466 274 C455 295 458 322 441 343 C427 359 409 339 404 317 C398 296 383 276 387 252 C390 227 378 204 407 189Z"/>
+                <path class="world-land land-asia" d="M484 101 C519 78 562 82 594 97 C622 108 648 95 675 107 C704 119 729 108 752 123 C779 138 812 128 841 149 C863 166 858 190 839 202 C819 214 793 203 778 218 C760 235 738 226 720 217 C700 206 679 218 666 236 C651 255 626 252 607 238 C588 222 563 225 548 211 C531 196 511 194 494 177 C477 161 464 119 484 101Z"/>
+                <path class="world-land land-islands" d="M588 274 C602 261 618 263 627 275 C636 288 629 301 617 304 C602 307 584 292 588 274Z M674 302 C685 290 699 292 706 303 C712 315 703 325 691 326 C679 327 668 313 674 302Z"/>
+                <text class="world-label" x="176" y="395">西の大陸</text>
+                <text class="world-label" x="402" y="390">中央地方</text>
+                <text class="world-label" x="703" y="390">東の地方</text>
+                <g class="world-region" data-region="unova" transform="translate(190 185)">
+                  <circle class="region-wave" r="27"/><circle class="region-marker" r="18"/><text class="region-generation" y="4">05</text>
+                  <g class="region-label"><rect x="-55" y="26" width="110" height="40" rx="11"/><text class="region-name" y="43">イッシュ</text><text class="region-count" y="58">未確認</text></g>
+                </g>
+                <g class="world-region" data-region="galar" transform="translate(388 78)">
+                  <circle class="region-wave" r="27"/><circle class="region-marker" r="18"/><text class="region-generation" y="4">08</text>
+                  <g class="region-label"><rect x="-55" y="26" width="110" height="40" rx="11"/><text class="region-name" y="43">ガラル</text><text class="region-count" y="58">未確認</text></g>
+                </g>
+                <g class="world-region" data-region="kalos" transform="translate(425 166)">
+                  <circle class="region-wave" r="27"/><circle class="region-marker" r="18"/><text class="region-generation" y="4">06</text>
+                  <g class="region-label"><rect x="-55" y="26" width="110" height="40" rx="11"/><text class="region-name" y="43">カロス</text><text class="region-count" y="58">未確認</text></g>
+                </g>
+                <g class="world-region" data-region="paldea" transform="translate(480 278)">
+                  <circle class="region-wave" r="27"/><circle class="region-marker" r="18"/><text class="region-generation" y="4">09</text>
+                  <g class="region-label"><rect x="-55" y="26" width="110" height="40" rx="11"/><text class="region-name" y="43">パルデア</text><text class="region-count" y="58">未確認</text></g>
+                </g>
+                <g class="world-region" data-region="alola" transform="translate(610 322)">
+                  <circle class="region-wave" r="27"/><circle class="region-marker" r="18"/><text class="region-generation" y="4">07</text>
+                  <g class="region-label"><rect x="-55" y="26" width="110" height="40" rx="11"/><text class="region-name" y="43">アローラ</text><text class="region-count" y="58">未確認</text></g>
+                </g>
+                <g class="world-region" data-region="sinnoh" transform="translate(730 84)">
+                  <circle class="region-wave" r="27"/><circle class="region-marker" r="18"/><text class="region-generation" y="4">04</text>
+                  <g class="region-label"><rect x="-55" y="26" width="110" height="40" rx="11"/><text class="region-name" y="43">シンオウ</text><text class="region-count" y="58">未確認</text></g>
+                </g>
+                <g class="world-region" data-region="kanto" transform="translate(735 202)">
+                  <circle class="region-wave" r="27"/><circle class="region-marker" r="18"/><text class="region-generation" y="4">01</text>
+                  <g class="region-label"><rect x="-55" y="26" width="110" height="40" rx="11"/><text class="region-name" y="43">カントー</text><text class="region-count" y="58">未確認</text></g>
+                </g>
+                <g class="world-region" data-region="johto" transform="translate(875 176)">
+                  <circle class="region-wave" r="27"/><circle class="region-marker" r="18"/><text class="region-generation" y="4">02</text>
+                  <g class="region-label"><rect x="-55" y="26" width="110" height="40" rx="11"/><text class="region-name" y="43">ジョウト</text><text class="region-count" y="58">未確認</text></g>
+                </g>
+                <g class="world-region" data-region="hoenn" transform="translate(810 315)">
+                  <circle class="region-wave" r="27"/><circle class="region-marker" r="18"/><text class="region-generation" y="4">03</text>
+                  <g class="region-label"><rect x="-55" y="26" width="110" height="40" rx="11"/><text class="region-name" y="43">ホウエン</text><text class="region-count" y="58">未確認</text></g>
+                </g>
+              </svg>
+              <div class="world-map-legend" aria-label="地図の見かた">
+                <span><i class="legend-dot is-present"></i>ゲーム内の出現記録あり</span>
+                <span><i class="legend-dot is-origin"></i>初登場した地方</span>
+                <span><i class="legend-dot is-unknown"></i>記録なし</span>
+              </div>
+            </div>
+            <section class="distribution-summary" aria-live="polite" aria-labelledby="distribution-title">
+              <div class="distribution-heading">
+                <span class="section-kicker">SELECTED POKÉMON</span>
+                <h3 id="distribution-title">ピカチュウの出現地方</h3>
+                <p id="distribution-note">各ゲームの出現記録を確認しています。</p>
+              </div>
+              <div id="distribution-list" class="distribution-list"></div>
+            </section>
+            <section class="story-section" id="story-card" aria-labelledby="story-heading">
+              <div class="story-heading">
+                <div>
+                  <span class="section-kicker">FIELD STORY / 4 CHAPTERS</span>
+                  <h3 id="story-heading">相棒の旅ストーリー</h3>
+                </div>
+                <span class="story-fiction-label">創作ストーリー</span>
+              </div>
+              <div class="scene-meta">
+                <div class="scene-counter"><span id="scene-number">01</span><i></i><span>04</span></div>
+                <div class="scene-heading">
+                  <p id="scene-chapter" class="section-kicker">第1幕 · 出会い</p>
+                  <h4 id="scene-title">旅のはじまり</h4>
+                </div>
+              </div>
+              <p id="scene-description" class="scene-description">旅の場面がここに表示されます。</p>
+              <div class="scene-location"><span aria-hidden="true">⌖</span><b id="scene-location">マサラタウン</b><span id="scene-terrain">草原と街</span></div>
+              <div class="scene-progress" role="group" aria-label="ストーリーの章">
+                <button type="button" class="story-step is-current" data-scene="0" aria-label="第1幕へ" aria-current="step"><span>01</span><b>出会い</b></button>
+                <button type="button" class="story-step" data-scene="1" aria-label="第2幕へ"><span>02</span><b>試練</b></button>
+                <button type="button" class="story-step" data-scene="2" aria-label="第3幕へ"><span>03</span><b>覚醒</b></button>
+                <button type="button" class="story-step" data-scene="3" aria-label="第4幕へ"><span>04</span><b>伝説</b></button>
+              </div>
+              <div class="scene-controls">
+                <button type="button" id="prev-scene" class="button button-light" aria-label="前の幕">← <span>前の幕</span></button>
+                <div class="play-controls">
+                  <button type="button" id="play-scene" class="play-button" aria-label="再生">▶</button>
+                  <button type="button" id="restart-scene" class="text-button">最初から</button>
+                </div>
+                <button type="button" id="next-scene" class="button button-light"><span>次の幕</span> →</button>
+              </div>
+              <label class="motion-toggle"><input id="effects-toggle" type="checkbox" checked> <span class="toggle-track"></span> 地図の発光演出</label>
+            </section>
+            <p class="map-footnote">地方の位置は現実のモチーフを参考にしたイメージ図です。光る印はPokéAPIのゲーム内出現記録で、野生の全分布を示すものではありません。下のストーリーは図鑑情報をもとにした創作です。</p>
+          </section>
+        </div>
+
+        <section class="search-panel" aria-label="別のポケモンを見る">
+          <div class="search-heading">
+            <span class="section-kicker">ほかのポケモンも調べる</span>
+            <p>名前や図鑑番号がわかる場合は、ここから検索できます。</p>
+          </div>
+          <form id="search-form" class="search-form">
+            <label class="sr-only" for="pokemon-query">図鑑番号または名前</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="pokemon-query" name="query" type="search" placeholder="名前や図鑑番号がわかる場合はこちら" autocomplete="off">
+            <button type="submit" class="button button-dark">表示する <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="quick-picks" aria-label="おすすめポケモン">
+            <span>ほかのポケモンも見てみる</span>
+            <button type="button" data-pokemon="pikachu">ピカチュウ <small>#025</small></button>
+            <button type="button" data-pokemon="charizard">リザードン <small>#006</small></button>
+            <button type="button" data-pokemon="bulbasaur">フシギダネ <small>#001</small></button>
+            <button type="button" data-pokemon="squirtle">ゼニガメ <small>#007</small></button>
+          </div>
+          <p id="api-status" class="api-status" role="status" aria-live="polite">図鑑データを準備しています…</p>
+        </section>
+      </section>
+
+      <section class="view quest-view" id="quest-view" aria-labelledby="quest-title">
+        <div class="quest-hero">
+          <div>
+            <p class="eyebrow"><span>オリジナルパズル</span> · POKÉMON STAR FIELD</p>
+            <h1 id="quest-title">ほしつなぎ</h1>
+            <p>図鑑で選んだポケモンと、星しずくを4つ以上つなげて消そう。</p>
+          </div>
+          <div class="game-hero-mark" aria-hidden="true"><span>✦</span><i>✧</i><b>★</b></div>
+        </div>
+        <div class="game-layout">
+          <section class="panel game-panel" aria-label="ほしつなぎゲーム">
+            <div class="game-toolbar">
+              <div class="game-partner">
+                <div class="game-partner-art">
+                  <img id="game-partner-image" alt="" hidden>
+                  <span id="game-partner-placeholder" aria-hidden="true">★</span>
+                </div>
+                <div>
+                  <span class="section-kicker">いまの相棒</span>
+                  <strong id="game-partner-name">ピカチュウ</strong>
+                  <button type="button" id="choose-partner" class="text-button">図鑑で選ぶ ↗</button>
+                </div>
+              </div>
+              <div class="game-stats" aria-label="ゲームの記録">
+                <div><span>のこり</span><strong><b id="game-time">60</b><small>秒</small></strong></div>
+                <div><span>スコア</span><strong id="game-score">0000</strong></div>
+                <div><span>連鎖</span><strong><b id="game-chain">0</b><small>回</small></strong></div>
+              </div>
+            </div>
+            <div class="game-board-area">
+              <div class="game-board-shell">
+                <canvas id="game-board" width="324" height="540" tabindex="0" role="img" aria-label="ほしつなぎのゲーム盤">
+                  このゲームを遊ぶには、Canvasに対応したブラウザーが必要です。
+                </canvas>
+                <div id="game-overlay" class="game-overlay">
+                  <span class="game-overlay-sparkle" aria-hidden="true">✦</span>
+                  <p class="section-kicker">STAR DROP PUZZLE</p>
+                  <h2 id="game-overlay-title">星しずくをつなごう</h2>
+                  <p id="game-overlay-description">同じ色を4つ以上つなげると消えるよ。連鎖をつくってスコアを伸ばそう！</p>
+                  <p id="game-overlay-summary" class="game-overlay-summary"></p>
+                  <button type="button" id="game-start" class="button button-dark">ゲームをはじめる <span>▶</span></button>
+                </div>
+              </div>
+              <aside class="game-side">
+                <section class="game-ability">
+                  <div class="game-side-heading"><span>相棒の応援</span><b id="ability-percent">0%</b></div>
+                  <div class="ability-track"><span id="ability-fill"></span></div>
+                  <button type="button" id="ability-button" class="button ability-button" disabled>応援パワー！</button>
+                  <p>星を消してゲージをためると、相棒が盤面の一列を消してくれるよ。</p>
+                </section>
+                <section class="game-howto">
+                  <h2>あそびかた</h2>
+                  <p>同じ色の星しずくを縦・横につなげて、4つ以上で消そう。落ちてつながると連鎖！</p>
+                  <ul>
+                    <li><kbd>←</kbd><kbd>→</kbd> 移動</li>
+                    <li><kbd>↑</kbd> 回転</li>
+                    <li><kbd>↓</kbd> はやく落とす</li>
+                    <li><kbd>Space</kbd> すぐに落とす</li>
+                  </ul>
+                </section>
+                <section class="game-record">
+                  <span class="section-kicker">ベストスコア</span>
+                  <strong id="best-score">0</strong>
+                  <div><span>プレイ回数</span><b id="game-plays">0</b></div>
+                  <button type="button" id="reset-record" class="text-button reset-button">記録をリセット</button>
+                </section>
+              </aside>
+            </div>
+            <div class="game-touch-controls" aria-label="タッチ操作">
+              <button type="button" data-game-action="left" aria-label="左へ">←</button>
+              <button type="button" data-game-action="rotate" aria-label="回転">⟳</button>
+              <button type="button" data-game-action="right" aria-label="右へ">→</button>
+              <button type="button" data-game-action="down" aria-label="下へ">↓</button>
+              <button type="button" data-game-action="drop" aria-label="一気に落とす">⤓</button>
+            </div>
+            <div class="game-action-row">
+              <button type="button" id="game-pause" class="button button-light" disabled>一時停止</button>
+              <button type="button" id="game-restart" class="text-button">最初から</button>
+            </div>
+            <p id="game-status" class="game-status" role="status" aria-live="polite">今の相棒はピカチュウ。図鑑で選んだポケモンと遊べます。</p>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>FIELD NOTES / POKÉMON WORLD ARCHIVE</span>
+      <span>PokéAPI の公開データを利用したファンメイド学習ページです。</span>
+    </footer>
+  </div>
+</body>
+</html>

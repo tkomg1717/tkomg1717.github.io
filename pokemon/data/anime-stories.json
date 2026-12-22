@@ -1,0 +1,54 @@
+{
+  "pikachu": {
+    "roots": {
+      "animal": "ほおの電気ぶくろや、すばやい身のこなしから、小さなげっ歯類を思わせるデザインです。",
+      "culture": "「ピカッ」という光と「チュウ」という鳴き声を合わせたような名前。電気と小動物の印象が伝わります。",
+      "place": "電気をためる生態から、発電施設や森の電気が集まる場所を探すと出会いの手がかりになりそう。"
+    },
+    "scenes": [
+      { "chapter": "第1幕 · 出会い", "title": "森にひびく小さな音", "description": "木漏れ日の差す森。草むらの奥で、ほおの赤い光が一瞬きらり。静かな森が旅の始まりを知らせます。", "location": "forest", "effect": "electric" },
+      { "chapter": "第2幕 · 試練", "title": "雨雲とぬかるみの道", "description": "雨で道がぬかるみ、進む先も見えにくい。仲間と声をかけ合い、森の出口を探します。", "location": "water", "effect": "wave" },
+      { "chapter": "第3幕 · 覚醒", "title": "ほおに宿るひらめき", "description": "仲間を守るため、ほおの電気ぶくろに力をためるピカチュウ。小さな体の大きな勇気が光ります。", "location": "power", "effect": "electric" },
+      { "chapter": "第4幕 · 伝説", "title": "高原に届いた光", "description": "旅の先で見た景色は、森での出会いとつながっていました。ひとつの光が、次の冒険を照らします。", "location": "plateau", "effect": "electric" }
+    ]
+  },
+  "charizard": {
+    "roots": {
+      "animal": "大きな翼と鋭い爪、火をふく姿から、竜や大型の爬虫類を思わせる生きものです。",
+      "culture": "英語名 Charizard は、char（焦がす）と lizard（トカゲ）を連想させる名前。火と爬虫類のイメージが重なります。",
+      "place": "熱を好むイメージから、火山や日当たりのよい高地が似合いそう。高く飛べば地形を広く見渡せます。"
+    },
+    "scenes": [
+      { "chapter": "第1幕 · 出会い", "title": "火山島からの旅立ち", "description": "海に浮かぶ島の火山。そのふもとで、大きな翼を休めるリザードンと出会います。", "location": "island", "effect": "fire" },
+      { "chapter": "第2幕 · 試練", "title": "雲をぬける山越え", "description": "山の風は強く、火の粉も流されそう。翼の角度を変え、仲間と進める道を探します。", "location": "mountain", "effect": "wind" },
+      { "chapter": "第3幕 · 覚醒", "title": "炎でひらく道", "description": "冷たい岩場で立ち往生。リザードンの炎が道を照らし、熱を分け合うことで一歩ずつ進めました。", "location": "plateau", "effect": "fire" },
+      { "chapter": "第4幕 · 伝説", "title": "島と空をむすぶ翼", "description": "高空から見下ろすと、島も街もひとつの旅路。空を越えた冒険は、仲間の記憶に残ります。", "location": "town", "effect": "wind" }
+    ]
+  },
+  "bulbasaur": {
+    "roots": {
+      "animal": "背中の球根と四足の体つきから、植物と動物が一緒に育つ姿を連想させます。",
+      "culture": "英語名 Bulbasaur は bulb（球根）と saur（トカゲを表す語の一部）を思わせる組み合わせです。",
+      "place": "光と水のある森や草地がぴったり。背中の植物と一緒に、土地の恵みを受けて暮らしていそうです。"
+    },
+    "scenes": [
+      { "chapter": "第1幕 · 出会い", "title": "草原のふしぎな芽", "description": "朝露の残る草原で、背中の球根をゆらすフシギダネを見つけます。", "location": "town", "effect": "leaf" },
+      { "chapter": "第2幕 · 試練", "title": "森にとどかない陽ざし", "description": "深い森で日差しが弱まり、道しるべも見失いそう。仲間と水辺を探して体勢を立て直します。", "location": "forest", "effect": "leaf" },
+      { "chapter": "第3幕 · 覚醒", "title": "球根がひらくとき", "description": "葉を広げて光を集めるフシギダネ。植物の力を借りて、森をぬける道を見つけます。", "location": "mountain", "effect": "leaf" },
+      { "chapter": "第4幕 · 伝説", "title": "緑の道をつないで", "description": "旅のあとに振り返ると、歩いた場所には小さな緑が増えていました。森の知恵は次の旅人へ。", "location": "plateau", "effect": "leaf" }
+    ]
+  },
+  "squirtle": {
+    "roots": {
+      "animal": "甲羅と水辺での暮らしから、カメの仲間を思わせる生態が見えてきます。",
+      "culture": "英語名 Squirtle は、水を噴き出す squirt と小さなカメの印象を合わせたような響きです。",
+      "place": "水辺や港の近くが似合いそう。甲羅は身を守るだけでなく、水の中を進むときにも頼りになりそうです。"
+    },
+    "scenes": [
+      { "chapter": "第1幕 · 出会い", "title": "港に届いた水しぶき", "description": "波のおだやかな港で、小さな甲羅が水面から顔を出しました。ゼニガメとの旅が始まります。", "location": "water", "effect": "wave" },
+      { "chapter": "第2幕 · 試練", "title": "潮風の向かい波", "description": "強い潮風で船が揺れ、進路がずれてしまいます。水の流れを読み、岸へ戻る道を探します。", "location": "island", "effect": "wave" },
+      { "chapter": "第3幕 · 覚醒", "title": "甲羅から放つ水の勢い", "description": "仲間を助けるために水を噴き出すゼニガメ。小さな体でも、得意な力を使えば状況を変えられます。", "location": "forest", "effect": "wave" },
+      { "chapter": "第4幕 · 伝説", "title": "水路の先へ", "description": "港から川、川から森へ。水の道をたどった旅は、知らなかった土地との出会いにつながりました。", "location": "plateau", "effect": "wave" }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "kanto": {
+    "name": "カントー地方",
+    "realWorldNote": "関東地方の地名や景色を連想させる、森・山・街・島がぎゅっと集まった地方。",
+    "locations": {
+      "town": { "name": "マサラタウン", "terrain": "草原と小さな街", "x": 146, "y": 246 },
+      "forest": { "name": "トキワの森", "terrain": "木漏れ日の森", "x": 179, "y": 199 },
+      "mountain": { "name": "ニビシティ", "terrain": "岩山と博物館の街", "x": 250, "y": 145 },
+      "plateau": { "name": "セキエイ高原", "terrain": "山あいの高原", "x": 365, "y": 80 },
+      "island": { "name": "グレン島", "terrain": "火山のある島", "x": 430, "y": 258 },
+      "water": { "name": "クチバシティ", "terrain": "港と入り江", "x": 325, "y": 238 },
+      "power": { "name": "むじんはつでんしょ", "terrain": "電気が走る施設跡", "x": 442, "y": 173 }
+    }
+  },
+  "world": {
+    "regions": [
+      {
+        "id": "kanto",
+        "name": "カントー",
+        "generation": "generation-i",
+        "generationNumber": 1,
+        "maxDexNumber": 151,
+        "versions": ["red", "blue", "yellow", "red-japan", "green-japan", "blue-japan", "firered", "leafgreen", "lets-go-pikachu", "lets-go-eevee"]
+      },
+      {
+        "id": "johto",
+        "name": "ジョウト",
+        "generation": "generation-ii",
+        "generationNumber": 2,
+        "maxDexNumber": 251,
+        "versions": ["gold", "silver", "crystal", "heartgold", "soulsilver"]
+      },
+      {
+        "id": "hoenn",
+        "name": "ホウエン",
+        "generation": "generation-iii",
+        "generationNumber": 3,
+        "maxDexNumber": 386,
+        "versions": ["ruby", "sapphire", "emerald", "omega-ruby", "alpha-sapphire"]
+      },
+      {
+        "id": "sinnoh",
+        "name": "シンオウ",
+        "generation": "generation-iv",
+        "generationNumber": 4,
+        "maxDexNumber": 493,
+        "versions": ["diamond", "pearl", "platinum", "brilliant-diamond", "shining-pearl", "legends-arceus"]
+      },
+      {
+        "id": "unova",
+        "name": "イッシュ",
+        "generation": "generation-v",
+        "generationNumber": 5,
+        "maxDexNumber": 649,
+        "versions": ["black", "white", "black-2", "white-2"]
+      },
+      {
+        "id": "kalos",
+        "name": "カロス",
+        "generation": "generation-vi",
+        "generationNumber": 6,
+        "maxDexNumber": 721,
+        "versions": ["x", "y", "legends-za"]
+      },
+      {
+        "id": "alola",
+        "name": "アローラ",
+        "generation": "generation-vii",
+        "generationNumber": 7,
+        "maxDexNumber": 809,
+        "versions": ["sun", "moon", "ultra-sun", "ultra-moon"]
+      },
+      {
+        "id": "galar",
+        "name": "ガラル",
+        "generation": "generation-viii",
+        "generationNumber": 8,
+        "maxDexNumber": 905,
+        "versions": ["sword", "shield", "the-isle-of-armor-sword", "the-isle-of-armor-shield", "the-crown-tundra-sword", "the-crown-tundra-shield"]
+      },
+      {
+        "id": "paldea",
+        "name": "パルデア",
+        "generation": "generation-ix",
+        "generationNumber": 9,
+        "maxDexNumber": 1025,
+        "versions": ["scarlet", "violet", "the-teal-mask-scarlet", "the-teal-mask-violet", "the-indigo-disk-scarlet", "the-indigo-disk-violet"]
+      }
+    ]
+  }
+}
