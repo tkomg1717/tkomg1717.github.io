@@ -37,6 +37,26 @@ const TYPE_HINTS = {
   steel: { strong: "こおり・いわ・フェアリータイプ", weak: "ほのお・かくとう・じめんタイプ" },
   fairy: { strong: "かくとう・ドラゴン・あくタイプ", weak: "どく・はがねタイプ" }
 };
+const ROOT_DETAIL_TOPICS = {
+  animal: {
+    kicker: "ROOTS / ANIMAL & PLANT",
+    title: "動物・植物のルーツ",
+    icon: "🐾",
+    guidance: "体の形や動きを、タイプや図鑑の説明と合わせて見比べてみましょう。"
+  },
+  culture: {
+    kicker: "ROOTS / CULTURE & STORY",
+    title: "人・文化・伝承",
+    icon: "📜",
+    guidance: "名前の音や色、しぐさから連想できる言葉や文化のイメージを探してみましょう。"
+  },
+  place: {
+    kicker: "ROOTS / PLACE & ENVIRONMENT",
+    title: "地理・環境のルーツ",
+    icon: "🌱",
+    guidance: "タイプや生態から、水辺・森・山など、どんな環境が似合うか想像してみましょう。"
+  }
+};
 const TYPE_ENVIRONMENTS = {
   electric: "発電施設や電気の集まる森", fire: "火山や日当たりのよい高地",
   grass: "木漏れ日の森や水辺", water: "港や川辺", ice: "冷たい山あい",
@@ -100,6 +120,7 @@ const elements = {
   gamePause: document.getElementById("game-pause"),
   gameStatus: document.getElementById("game-status"),
   gamePartnerName: document.getElementById("game-partner-name"),
+  gamePartnerZoom: document.getElementById("game-partner-image-zoom"),
   gamePartnerImage: document.getElementById("game-partner-image"),
   gamePartnerPlaceholder: document.getElementById("game-partner-placeholder"),
   gameTime: document.getElementById("game-time"),
@@ -117,7 +138,23 @@ const elements = {
   fileNumber: document.getElementById("file-number"),
   artworkId: document.getElementById("artwork-id"),
   artwork: document.getElementById("pokemon-artwork"),
+  artworkZoom: document.getElementById("pokemon-artwork-zoom"),
   placeholder: document.getElementById("artwork-placeholder"),
+  lightbox: document.getElementById("pokemon-lightbox"),
+  lightboxImage: document.getElementById("pokemon-lightbox-image"),
+  lightboxCaption: document.getElementById("pokemon-lightbox-caption"),
+  lightboxClose: document.getElementById("pokemon-lightbox-close"),
+  rootDetailDialog: document.getElementById("root-detail-dialog"),
+  rootDetailKicker: document.getElementById("root-detail-kicker"),
+  rootDetailIcon: document.getElementById("root-detail-icon"),
+  rootDetailTitle: document.getElementById("root-detail-title"),
+  rootDetailSubtitle: document.getElementById("root-detail-subtitle"),
+  rootDetailDescription: document.getElementById("root-detail-description"),
+  rootDetailGuidance: document.getElementById("root-detail-guidance"),
+  rootDetailFocusTitle: document.getElementById("root-detail-focus-title"),
+  rootDetailTypes: document.getElementById("root-detail-types"),
+  rootDetailPokedex: document.getElementById("root-detail-pokedex"),
+  rootDetailClose: document.getElementById("root-detail-close"),
   types: document.getElementById("type-badges"),
   description: document.getElementById("pokemon-description"),
   strong: document.getElementById("type-strong"),
@@ -126,6 +163,13 @@ const elements = {
   rootCulture: document.getElementById("root-culture"),
   rootPlace: document.getElementById("root-place"),
   worldMapStage: document.getElementById("world-map-stage"),
+  worldMapExpand: document.getElementById("world-map-expand"),
+  worldMapDialog: document.getElementById("world-map-dialog"),
+  worldMapDialogClose: document.getElementById("world-map-dialog-close"),
+  worldMapExpandedStage: document.getElementById("world-map-expanded-stage"),
+  worldMapSelectedTitle: document.getElementById("world-map-selected-title"),
+  worldMapSelectionSummary: document.getElementById("world-map-selection-summary"),
+  worldRegionDetails: document.getElementById("world-region-details"),
   worldRegions: Array.from(document.querySelectorAll(".world-region")),
   distributionTitle: document.getElementById("distribution-title"),
   distributionNote: document.getElementById("distribution-note"),
@@ -309,15 +353,16 @@ function renderPokemon(pokemon) {
   if (pokemon.artwork) {
     elements.artwork.src = pokemon.artwork;
     elements.artwork.alt = `${pokemon.japaneseName}の公式アートワーク`;
-    elements.artwork.hidden = false;
+    elements.artworkZoom.setAttribute("aria-label", `${pokemon.japaneseName}の画像を拡大表示`);
+    elements.artworkZoom.hidden = false;
     elements.placeholder.hidden = true;
     elements.artwork.onerror = () => {
-      elements.artwork.hidden = true;
+      elements.artworkZoom.hidden = true;
       elements.placeholder.hidden = false;
     };
   } else {
     elements.artwork.removeAttribute("src");
-    elements.artwork.hidden = true;
+    elements.artworkZoom.hidden = true;
     elements.placeholder.hidden = false;
   }
   renderRootsAndStory(pokemon);
@@ -395,25 +440,33 @@ function renderFeaturedPokemon() {
     const item = document.createElement("li");
     item.className = "featured-item";
     item.style.setProperty("--reveal-delay", `${index * 70}ms`);
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "featured-card";
-    button.setAttribute("aria-label", `${pokemon.japaneseName}、第${pokemon.generation}世代。図鑑を見る`);
+    const card = document.createElement("div");
+    card.className = "featured-card";
 
     const generation = document.createElement("span");
     generation.className = "featured-generation";
     generation.textContent = `第${pokemon.generation}世代`;
+    const imageButton = document.createElement("button");
+    imageButton.type = "button";
+    imageButton.className = "featured-image-button";
+    imageButton.dataset.pokemonLightbox = "";
+    imageButton.setAttribute("aria-label", `${pokemon.japaneseName}の画像を拡大表示`);
     const artworkStage = document.createElement("span");
     artworkStage.className = "featured-art";
     artworkStage.setAttribute("aria-hidden", "true");
     const pokeball = document.createElement("span");
     pokeball.className = "featured-ball";
     const image = document.createElement("img");
-    image.alt = "";
+    image.alt = `${pokemon.japaneseName}の公式アートワーク`;
     image.hidden = true;
     image.dataset.featuredImage = pokemon.name;
     artworkStage.append(pokeball, image);
+    imageButton.append(artworkStage);
 
+    const selectButton = document.createElement("button");
+    selectButton.type = "button";
+    selectButton.className = "featured-select";
+    selectButton.setAttribute("aria-label", `${pokemon.japaneseName}の図鑑を見る`);
     const name = document.createElement("span");
     name.className = "featured-name";
     name.textContent = pokemon.japaneseName;
@@ -424,9 +477,10 @@ function renderFeaturedPokemon() {
     action.className = "featured-action";
     action.textContent = "図鑑を見る ↗";
 
-    button.append(generation, artworkStage, name, number, action);
-    button.addEventListener("click", () => loadAndRevealPokemon(String(pokemon.id)));
-    item.append(button);
+    selectButton.append(name, number, action);
+    selectButton.addEventListener("click", () => loadAndRevealPokemon(String(pokemon.id)));
+    card.append(generation, imageButton, selectButton);
+    item.append(card);
     elements.featuredGrid.append(item);
   });
 }
@@ -595,23 +649,126 @@ function saveGameRecord() {
 function renderGamePartner(pokemon) {
   if (!elements.gamePartnerName) return;
   elements.gamePartnerName.textContent = pokemon.japaneseName;
+  elements.gamePartnerZoom.setAttribute("aria-label", `${pokemon.japaneseName}の画像を拡大表示`);
   if (pokemon.artwork) {
     elements.gamePartnerImage.src = pokemon.artwork;
-    elements.gamePartnerImage.alt = "";
+    elements.gamePartnerImage.alt = `${pokemon.japaneseName}の公式アートワーク`;
     elements.gamePartnerImage.hidden = false;
+    elements.gamePartnerZoom.disabled = false;
     elements.gamePartnerPlaceholder.hidden = true;
     elements.gamePartnerImage.onerror = () => {
       elements.gamePartnerImage.hidden = true;
+      elements.gamePartnerZoom.disabled = true;
       elements.gamePartnerPlaceholder.hidden = false;
     };
   } else {
     elements.gamePartnerImage.removeAttribute("src");
     elements.gamePartnerImage.hidden = true;
+    elements.gamePartnerZoom.disabled = true;
     elements.gamePartnerPlaceholder.hidden = false;
   }
   if (!gameState || gameState.phase === "ready") {
     elements.gameStatus.textContent = `今の相棒は${pokemon.japaneseName}。図鑑で選んだポケモンと遊べます。`;
   }
+}
+
+function openPokemonLightbox(trigger) {
+  const image = trigger.querySelector("img");
+  const source = image?.currentSrc || image?.src;
+  if (!source || image.hidden || elements.lightbox.open) return;
+
+  elements.lightboxImage.src = source;
+  elements.lightboxImage.alt = image.alt;
+  elements.lightboxCaption.textContent = trigger.getAttribute("aria-label").replace(/の画像を拡大表示$/, "");
+  elements.lightbox.showModal();
+  elements.lightbox.classList.remove("is-opening");
+  void elements.lightbox.offsetWidth;
+  elements.lightbox.classList.add("is-opening");
+}
+
+function openRootDetail(topic) {
+  const detail = ROOT_DETAIL_TOPICS[topic];
+  if (!detail || !currentPokemon || !currentStory || elements.rootDetailDialog.open) return;
+
+  elements.rootDetailKicker.textContent = detail.kicker;
+  elements.rootDetailIcon.textContent = detail.icon;
+  elements.rootDetailTitle.textContent = detail.title;
+  elements.rootDetailSubtitle.textContent = `${currentPokemon.japaneseName} · 図鑑番号 #${padNumber(currentPokemon.id)}`;
+  elements.rootDetailDescription.textContent = currentStory.roots[topic] || fallbackRoots(currentPokemon)[topic];
+  elements.rootDetailGuidance.textContent = detail.guidance;
+  elements.rootDetailFocusTitle.textContent = `${currentPokemon.japaneseName}の図鑑情報`;
+  elements.rootDetailTypes.textContent = `タイプ：${currentPokemon.types.map(typeLabel).join("・")}`;
+  elements.rootDetailPokedex.textContent = currentPokemon.description || "図鑑の説明文はまだ見つかっていません。";
+
+  elements.rootDetailDialog.showModal();
+  elements.rootDetailDialog.classList.remove("is-opening");
+  window.requestAnimationFrame(() => elements.rootDetailDialog.classList.add("is-opening"));
+}
+
+function openWorldMapDialog() {
+  if (!currentPokemon || elements.worldMapDialog.open) return;
+
+  const map = document.querySelector(".world-map").cloneNode(true);
+  map.setAttribute("aria-labelledby", "world-map-expanded-title world-map-expanded-desc");
+  map.querySelector("#world-map-title").id = "world-map-expanded-title";
+  map.querySelector("#world-map-desc").id = "world-map-expanded-desc";
+  elements.worldMapExpandedStage.classList.toggle("effects-disabled", !effectsEnabled);
+  elements.worldMapExpandedStage.replaceChildren(map);
+
+  const worldRegions = regions?.world?.regions || [];
+  const distributionById = new Map((currentPokemon.distributionRegions || []).map((entry) => [entry.id, entry]));
+  const originRegion = worldRegions.find((region) => region.id === currentPokemon.originRegionId);
+  const distributedNames = worldRegions
+    .filter((region) => distributionById.has(region.id))
+    .map((region) => region.name);
+
+  elements.worldMapSelectedTitle.textContent = `${currentPokemon.japaneseName}の地方データ`;
+  if (currentPokemon.distributionStatus === "loading") {
+    elements.worldMapSelectionSummary.textContent = `${originRegion?.name || "初登場地方は未確認"}で初登場。現在、ゲーム内の出現記録を確認しています。`;
+  } else if (currentPokemon.distributionStatus === "failed") {
+    elements.worldMapSelectionSummary.textContent = "出現記録を取得できませんでした。初登場地方のみを地図に表示しています。";
+  } else if (currentPokemon.distributionStatus === "unavailable") {
+    elements.worldMapSelectionSummary.textContent = "初登場地方を表示しています。図鑑でポケモンを検索すると、ゲーム内の出現記録を確認できます。";
+  } else if (distributedNames.length) {
+    elements.worldMapSelectionSummary.textContent = `${originRegion?.name || "地方不明"}で初登場。ゲーム内の出現記録は${distributedNames.join("・")}の${distributedNames.length}地方にあります。`;
+  } else {
+    elements.worldMapSelectionSummary.textContent = `${originRegion?.name || "地方不明"}で初登場。ほかの地方のゲーム内出現記録は見つかりませんでした。`;
+  }
+
+  elements.worldRegionDetails.replaceChildren();
+  elements.worldRegions.forEach((node) => {
+    const regionId = node.dataset.region;
+    const region = worldRegions.find((entry) => entry.id === regionId);
+    const entry = distributionById.get(regionId);
+    const isOrigin = regionId === currentPokemon.originRegionId;
+    const card = document.createElement("article");
+    card.className = "world-region-detail";
+    if (entry) card.classList.add("is-present");
+    if (isOrigin) card.classList.add("is-origin");
+
+    const generation = document.createElement("span");
+    generation.className = "world-region-generation";
+    generation.textContent = region ? `第${region.generationNumber}世代` : `世代 ${node.querySelector(".region-generation").textContent}`;
+    const name = document.createElement("h4");
+    name.textContent = region?.name || node.querySelector(".region-name").textContent;
+    const record = document.createElement("p");
+    if (currentPokemon.distributionStatus === "loading") {
+      record.textContent = "出現記録を確認中";
+    } else if (currentPokemon.distributionStatus === "failed" || currentPokemon.distributionStatus === "unavailable") {
+      record.textContent = isOrigin ? "初登場した地方" : "記録未確認";
+    } else if (entry) {
+      record.textContent = `${entry.gameCount}作品に出現記録あり`;
+    } else {
+      record.textContent = isOrigin ? "初登場した地方" : "出現記録なし";
+    }
+
+    card.append(generation, name, record);
+    elements.worldRegionDetails.append(card);
+  });
+
+  elements.worldMapDialog.showModal();
+  elements.worldMapDialog.classList.remove("is-opening");
+  window.requestAnimationFrame(() => elements.worldMapDialog.classList.add("is-opening"));
 }
 
 function makeGameBoard() {
@@ -1076,6 +1233,36 @@ document.getElementById("featured-next").addEventListener("click", () => {
   const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   elements.featuredGrid.scrollBy({ left: (itemWidth + 10) * 3, behavior });
 });
+document.addEventListener("click", (event) => {
+  const trigger = event.target instanceof Element ? event.target.closest("[data-pokemon-lightbox]") : null;
+  if (trigger) openPokemonLightbox(trigger);
+  const rootTrigger = event.target instanceof Element ? event.target.closest("[data-root-detail]") : null;
+  if (rootTrigger) openRootDetail(rootTrigger.dataset.rootDetail);
+});
+elements.lightboxClose.addEventListener("click", () => elements.lightbox.close());
+elements.lightbox.addEventListener("click", (event) => {
+  if (event.target === elements.lightbox) elements.lightbox.close();
+});
+elements.lightbox.addEventListener("close", () => {
+  elements.lightbox.classList.remove("is-opening");
+  elements.lightboxImage.removeAttribute("src");
+});
+elements.rootDetailClose.addEventListener("click", () => elements.rootDetailDialog.close());
+elements.rootDetailDialog.addEventListener("click", (event) => {
+  if (event.target === elements.rootDetailDialog) elements.rootDetailDialog.close();
+});
+elements.rootDetailDialog.addEventListener("close", () => {
+  elements.rootDetailDialog.classList.remove("is-opening");
+});
+elements.worldMapExpand.addEventListener("click", openWorldMapDialog);
+elements.worldMapDialogClose.addEventListener("click", () => elements.worldMapDialog.close());
+elements.worldMapDialog.addEventListener("click", (event) => {
+  if (event.target === elements.worldMapDialog) elements.worldMapDialog.close();
+});
+elements.worldMapDialog.addEventListener("close", () => {
+  elements.worldMapDialog.classList.remove("is-opening");
+  elements.worldMapExpandedStage.replaceChildren();
+});
 document.querySelectorAll(".tab-button").forEach((button) => {
   button.addEventListener("click", () => switchTab(button.dataset.tab));
 });
@@ -1115,6 +1302,15 @@ document.querySelectorAll("[data-game-action]").forEach((button) => {
   });
 });
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    const openDialog = [elements.worldMapDialog, elements.rootDetailDialog, elements.lightbox]
+      .find((dialog) => dialog.open);
+    if (openDialog) {
+      event.preventDefault();
+      openDialog.close();
+      return;
+    }
+  }
   if (document.activeElement !== elements.gameBoard || gameState?.phase !== "running") return;
   const actions = {
     ArrowLeft: "left",

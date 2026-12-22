@@ -68,7 +68,9 @@
                 <span class="artwork-orbit orbit-one"></span>
                 <span class="artwork-orbit orbit-two"></span>
                 <span class="artwork-sun"></span>
-                <img id="pokemon-artwork" alt="" hidden>
+                <button type="button" id="pokemon-artwork-zoom" class="artwork-image-button" data-pokemon-lightbox aria-label="ピカチュウの画像を拡大表示" hidden>
+                  <img id="pokemon-artwork" alt="">
+                </button>
                 <div id="artwork-placeholder" class="artwork-placeholder" aria-hidden="true">
                   <span class="placeholder-ball"><i></i></span>
                   <small>SPECIMEN<br>IMAGE</small>
@@ -98,18 +100,21 @@
                   <span class="root-label">01 / 生きもの</span>
                   <h4>動物・植物のルーツ</h4>
                   <p id="root-animal">読み込み中…</p>
+                  <button type="button" class="root-card-trigger" data-root-detail="animal" aria-label="動物・植物のルーツの詳細を開く"></button>
                 </article>
                 <article class="root-card root-culture">
                   <span class="root-icon" aria-hidden="true">📜</span>
                   <span class="root-label">02 / 文化</span>
                   <h4>人・文化・伝承</h4>
                   <p id="root-culture">読み込み中…</p>
+                  <button type="button" class="root-card-trigger" data-root-detail="culture" aria-label="人・文化・伝承の詳細を開く"></button>
                 </article>
                 <article class="root-card root-place">
                   <span class="root-icon" aria-hidden="true">🌱</span>
                   <span class="root-label">03 / 地理</span>
                   <h4>地理・環境のルーツ</h4>
                   <p id="root-place">読み込み中…</p>
+                  <button type="button" class="root-card-trigger" data-root-detail="place" aria-label="地理・環境のルーツの詳細を開く"></button>
                 </article>
               </div>
               <p class="editorial-note">※ルーツの説明は、形や設定から連想した調査メモです。公式設定の断定ではありません。</p>
@@ -126,6 +131,7 @@
             </div>
             <p class="map-intro">世界をめぐる9つの地方を一枚にまとめました。選んだポケモンのゲーム内出現記録がある地方が光ります。</p>
             <div class="world-map-stage" id="world-map-stage">
+              <button type="button" id="world-map-expand" class="world-map-expand" aria-label="世界地図を拡大して詳細を見る">
               <svg class="world-map" viewBox="0 0 1000 460" role="img" aria-labelledby="world-map-title world-map-desc">
                 <title id="world-map-title">ポケモン世界の9地方と出現記録</title>
                 <desc id="world-map-desc">カントーからパルデアまでの9地方をイメージ配置した地図です。光る地方は選んだポケモンのゲーム内出現記録があります。</desc>
@@ -176,6 +182,8 @@
                   <g class="region-label"><rect x="-55" y="26" width="110" height="40" rx="11"/><text class="region-name" y="43">ホウエン</text><text class="region-count" y="58">未確認</text></g>
                 </g>
               </svg>
+                <span class="map-expand-prompt" aria-hidden="true">地図を拡大して詳しく見る ↗</span>
+              </button>
               <div class="world-map-legend" aria-label="地図の見かた">
                 <span><i class="legend-dot is-present"></i>ゲーム内の出現記録あり</span>
                 <span><i class="legend-dot is-origin"></i>初登場した地方</span>
@@ -262,10 +270,10 @@
           <section class="panel game-panel" aria-label="ほしつなぎゲーム">
             <div class="game-toolbar">
               <div class="game-partner">
-                <div class="game-partner-art">
+                <button type="button" id="game-partner-image-zoom" class="game-partner-art" data-pokemon-lightbox aria-label="ピカチュウの画像を拡大表示">
                   <img id="game-partner-image" alt="" hidden>
                   <span id="game-partner-placeholder" aria-hidden="true">★</span>
-                </div>
+                </button>
                 <div>
                   <span class="section-kicker">いまの相棒</span>
                   <strong id="game-partner-name">ピカチュウ</strong>
@@ -338,5 +346,57 @@
       <span>PokéAPI の公開データを利用したファンメイド学習ページです。</span>
     </footer>
   </div>
+  <dialog id="pokemon-lightbox" class="pokemon-lightbox" aria-label="ポケモン画像の拡大表示">
+    <button type="button" id="pokemon-lightbox-close" class="pokemon-lightbox-close" aria-label="拡大表示を閉じる" autofocus>×</button>
+    <figure>
+      <img id="pokemon-lightbox-image" alt="">
+      <figcaption id="pokemon-lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+  <dialog id="root-detail-dialog" class="root-detail-dialog" aria-labelledby="root-detail-title">
+    <button type="button" id="root-detail-close" class="root-detail-close" aria-label="ルーツの詳細を閉じる" autofocus>×</button>
+    <div class="root-detail-content">
+      <p id="root-detail-kicker" class="section-kicker"></p>
+      <span id="root-detail-icon" class="root-detail-icon" aria-hidden="true"></span>
+      <h2 id="root-detail-title"></h2>
+      <p id="root-detail-subtitle" class="root-detail-subtitle"></p>
+      <section class="root-detail-note">
+        <h3>調査メモ</h3>
+        <p id="root-detail-description"></p>
+      </section>
+      <section class="root-detail-context">
+        <h3>この視点のチェックポイント</h3>
+        <p id="root-detail-guidance"></p>
+        <h3 id="root-detail-focus-title"></h3>
+        <p id="root-detail-types"></p>
+        <p id="root-detail-pokedex"></p>
+      </section>
+      <p class="root-detail-disclaimer">形や設定から連想した調査メモです。公式設定や公式の生息地を断定するものではありません。</p>
+    </div>
+  </dialog>
+  <dialog id="world-map-dialog" class="world-map-dialog" aria-labelledby="world-map-dialog-title">
+    <button type="button" id="world-map-dialog-close" class="world-map-dialog-close" aria-label="地図の詳細を閉じる" autofocus>×</button>
+    <div class="world-map-dialog-content">
+      <p class="section-kicker">POKÉMON WORLD / ATLAS</p>
+      <h2 id="world-map-dialog-title">ポケモン世界の全体図</h2>
+      <p class="world-map-dialog-intro">カントーからパルデアまで、9地方の位置関係を一枚にまとめたイメージ図です。現実の正確な地図や公式の世界地図ではありません。</p>
+      <div id="world-map-expanded-stage" class="world-map-stage world-map-expanded-stage"></div>
+      <div class="world-map-legend" aria-label="拡大地図の見かた">
+        <span><i class="legend-dot is-present"></i>ゲーム内の出現記録あり</span>
+        <span><i class="legend-dot is-origin"></i>初登場した地方</span>
+        <span><i class="legend-dot is-unknown"></i>記録なし</span>
+      </div>
+      <section class="world-map-detail-summary">
+        <h3 id="world-map-selected-title">選択したポケモンの地方データ</h3>
+        <p id="world-map-selection-summary"></p>
+      </section>
+      <section class="world-region-details-section">
+        <h3>9地方それぞれの出現記録</h3>
+        <p>数字はPokéAPIに記録された、その地方のゲーム作品数です。</p>
+        <div id="world-region-details" class="world-region-details"></div>
+      </section>
+      <p class="world-map-dialog-note">記録はゲーム内データであり、野生での全分布を保証するものではありません。地方の地図上の位置は、世界全体を見渡すための概略配置です。</p>
+    </div>
+  </dialog>
 </body>
 </html>
